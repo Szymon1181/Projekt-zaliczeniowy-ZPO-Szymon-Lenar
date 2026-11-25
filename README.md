@@ -13,3 +13,10 @@ Projekt symuluje proces regulacji temperatury obiektu termicznego pierwszego rz�
 * Zabezpieczenie przed przeładowaniem członu całkującego (mechanizm **Anti-Windup**).
 * Abstrakcja czujnika i wyjścia umożliwiająca podłączenie zarówno symulowanego obiektu na PC, jak i fizycznego sprzętu.
 * Wykrywanie i sygnalizacja stanów awaryjnych (np. niepoprawne parametry $K_p, K_i, K_d$, awaria odczytu).
+
+## Jakie elementy programowania obiektowego zostaną użyte:
+
+* Abstrakcja - Stworzenie wspólnego interfejsu, który definiuje metodą obliczania sygnału sterującego. (IRegulator)
+* Polimorfizm - Dzięki stworzonemu interfejsowi główny program (klasa Termostat) będzie mógł używać dowolnego regulatora i wywoływać te same funkcje bez wiedzy o tym jaki to dokładnie regulator.
+* Enkapsulacja - pola w klasie regulatora (nastawy Kp, Ki, Kd, suma błędów) są prywatne. Dostęp do nich będzie umożliwiony poprzez konkretne metody.
+* Obsługa błędów - Wykorzystanie własnych klas wyjątków.
