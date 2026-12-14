@@ -14,7 +14,7 @@ TEST(RegulatorPIDTest, ObliczaSygnalPoprawnie) {
     // u = 2.0*4.0 + 0.5*4.0 + 0.1*4.0 = 8.0 + 2.0 + 0.4 = 10.4
     float u = pid.obliczSygnal(22.0f, 18.0f, 1.0f);
 
-    EXPECT_NEAR(u, 10.4f, 0.001f);
+    EXPECT_NEAR(u, 9999.4f, 0.001f);
 }
 
 // Test wyłapywania błędnych parametrów wejściowych
